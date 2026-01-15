@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "ancestry/version"
+require_relative 'ancestry/version'
 
 module Orthoses
   module Ancestry
