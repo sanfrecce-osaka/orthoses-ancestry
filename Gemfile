@@ -9,3 +9,4 @@ gem 'irb'
 gem 'rake'
 
 gem 'rspec'
+gem 'orthoses-rails'

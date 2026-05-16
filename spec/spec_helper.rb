@@ -4,6 +4,10 @@ require 'active_record'
 require 'ancestry'
 require 'orthoses'
 require 'orthoses/ancestry'
+require 'orthoses-rails'
+require_relative 'support/fake_schema'
+
+Orthoses.logger.level = :error
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

@@ -45,6 +45,34 @@ module Orthoses
           store[rel] << "include Ancestry::ClassMethods[#{base_name}, #{rel}, Integer]"
           store[rel] << "include Ancestry::MaterializedPath[#{base_name}, #{rel}, Integer]"
         end
+
+        store[base_name] << 'def self.ancestry_column: () -> Symbol'
+        store[base_name] << 'def self.ancestry_delimiter: () -> String'
+        store[base_name] << "def self.ancestry_base_class: () -> singleton(#{base_name})"
+
+        store[base_name] << 'def self.touch_ancestors: () -> bool'
+        store[base_name] << 'def touch_ancestors: () -> bool'
+        store[base_name] << 'def self.touch_ancestors=: (bool val) -> bool'
+        store[base_name] << 'def touch_ancestors=: (bool val) -> bool'
+
+        if options[:cache_depth] && options[:cache_depth] != :virtual
+          store[base_name] << 'def self.depth_cache_column: () -> String'
+          store[base_name] << 'def depth_cache_column: () -> String'
+          store[base_name] << 'def self.depth_cache_column=: (String val) -> String'
+          store[base_name] << 'def depth_cache_column=: (String val) -> String'
+        end
+
+        if options[:counter_cache]
+          store[base_name] << 'def self.counter_cache_column: () -> String'
+          store[base_name] << 'def counter_cache_column: () -> String'
+          store[base_name] << 'def self.counter_cache_column=: (String val) -> String'
+          store[base_name] << 'def counter_cache_column=: (String val) -> String'
+        end
+
+        orphan_strategy = options[:orphan_strategy] || :destroy
+        unless orphan_strategy.to_s == 'none'
+          store[base_name] << "alias apply_orphan_strategy apply_orphan_strategy_#{orphan_strategy}"
+        end
       end
 
       store
