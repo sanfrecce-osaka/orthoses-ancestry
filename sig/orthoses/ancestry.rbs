@@ -1,6 +1,14 @@
 module Orthoses
-  module Ancestry
+  class Ancestry
+    interface _Loader
+      def call: () -> Store
+    end
+
     VERSION: String
-    # See the writing guide of rbs: https://github.com/ruby/rbs#guides
+
+    @loader: _Loader
+
+    def initialize: (_Loader loader) -> void
+    def call: () -> Store
   end
 end

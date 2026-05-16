@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require 'active_record'
+require 'ancestry'
+require 'orthoses'
 require 'orthoses/ancestry'
 
 RSpec.configure do |config|
